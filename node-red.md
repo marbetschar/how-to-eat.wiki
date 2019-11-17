@@ -47,11 +47,11 @@
         "id": "954da1d1.265fa",
         "type": "function",
         "z": "7b5c9bc1.67b77c",
-        "name": "get all information to a food",
+        "name": "Get request, get food, clean up output",
         "func": "var requestedFood = msg.req.query.name\nvar food = {}; \n\nmsg.payload.forEach(element => (element.foodname === requestedFood) ? food = element : '');\n\n// hide things that we don't want to display\ndelete food._id;\ndelete food._rev;  \n\nmsg.payload = food;\n\nreturn msg;\n",
         "outputs": 1,
         "noerr": 0,
-        "x": 700,
+        "x": 730,
         "y": 180,
         "wires": [
             [
@@ -165,11 +165,11 @@
         "id": "f47a99f4.01a37",
         "type": "function",
         "z": "7b5c9bc1.67b77c",
-        "name": "get all information to a food",
+        "name": "Get request, get food, clean up",
         "func": "var requestedFood = msg.req.params.name\nvar food = {}; \n\nmsg.payload.forEach(element => (element.foodname === requestedFood) ? food = element : '');\n\n// hide things that we don't want to display\ndelete food._id;\ndelete food._rev;  \n\nmsg.payload = food;\n\nreturn msg;\n",
         "outputs": 1,
         "noerr": 0,
-        "x": 700,
+        "x": 710,
         "y": 280,
         "wires": [
             [
@@ -181,11 +181,11 @@
         "id": "3dcd0617.61477a",
         "type": "function",
         "z": "7b5c9bc1.67b77c",
-        "name": "get information per category",
+        "name": "Get category and display its foods",
         "func": "var category = msg.req.params.category\n\nvar food = []; \n\nmsg.payload.forEach(element => (element.foodcategory === category) ? food.push(element) : '');\nfood.forEach(item => delete item._id && delete item._rev);\n\nmsg.payload = food;\n\nreturn msg;\n\n",
         "outputs": 1,
         "noerr": 0,
-        "x": 700,
+        "x": 720,
         "y": 340,
         "wires": [
             [
@@ -252,11 +252,11 @@
         "id": "b60303c8.b712c",
         "type": "function",
         "z": "7b5c9bc1.67b77c",
-        "name": "get all information to a food",
+        "name": "Get request, split names, get foods, clean up",
         "func": "var names = msg.req.params.names;\nvar nameArr = names.split(',');\nvar foods = [];\n\nmsg.payload.forEach(element => nameArr.forEach(e => (e === element.foodname) ? foods.push(element): ''));\nfoods.forEach(el => delete el._id && delete el._rev)\n\nmsg.payload = foods;\n\nreturn msg;\n",
         "outputs": 1,
         "noerr": 0,
-        "x": 700,
+        "x": 750,
         "y": 240,
         "wires": [
             [

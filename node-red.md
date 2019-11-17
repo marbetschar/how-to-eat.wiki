@@ -1,3 +1,285 @@
 ```json
-[{"id":"7b5c9bc1.67b77c","type":"tab","label":"Flow 1","disabled":false,"info":""},{"id":"a47f84e5.174928","type":"http in","z":"7b5c9bc1.67b77c","name":"","url":"/get","method":"get","upload":false,"swaggerDoc":"","x":120,"y":180,"wires":[["67dcffdb.210e58"]]},{"id":"67dcffdb.210e58","type":"cloudant in","z":"7b5c9bc1.67b77c","name":"get food by request","cloudant":"","database":"how-to-eat","service":"how-to-eat-cloudantNoSQLDB","search":"_all_","design":"","index":"foodname","x":410,"y":180,"wires":[["954da1d1.265fa"]]},{"id":"954da1d1.265fa","type":"function","z":"7b5c9bc1.67b77c","name":"get all information to a food","func":"//var requestedFood = msg.req.query;\n\n\nvar requestedFood = msg.req.query.name\n\nvar food = {}; \n\nmsg.payload.forEach(element => (element.foodname === requestedFood) ? food = element : '');\n\n// hide things that we don't want to display\ndelete food._id;\ndelete food._rev;  \n\n\nmsg.payload = food;\n\nreturn msg;\n","outputs":1,"noerr":0,"x":700,"y":180,"wires":[["ad14b611.4cdc18"]]},{"id":"ad14b611.4cdc18","type":"http response","z":"7b5c9bc1.67b77c","name":"Request responds","statusCode":"200","headers":{"content-type":"application/json","Access-Control-Allow-Origin":"*"},"x":1150,"y":280,"wires":[]},{"id":"8c99cdbf.d51b18","type":"http in","z":"7b5c9bc1.67b77c","name":"","url":"/all","method":"get","upload":false,"swaggerDoc":"","x":110,"y":400,"wires":[["3b2ad288.65459e"]]},{"id":"3b2ad288.65459e","type":"cloudant in","z":"7b5c9bc1.67b77c","name":"get all foods","cloudant":"","database":"how-to-eat","service":"how-to-eat-cloudantNoSQLDB","search":"_all_","design":"","index":"foodname","x":390,"y":400,"wires":[["58911cac.a84a94"]]},{"id":"58911cac.a84a94","type":"function","z":"7b5c9bc1.67b77c","name":"delete fields to display it nicer","func":"\nmsg.payload.forEach(element => delete element._id && delete element._rev);\n\n\nreturn msg;","outputs":1,"noerr":0,"x":700,"y":400,"wires":[["ad14b611.4cdc18"]]},{"id":"e637f113.55219","type":"http in","z":"7b5c9bc1.67b77c","name":"","url":"/get/:name","method":"get","upload":false,"swaggerDoc":"","x":140,"y":280,"wires":[["610f04e1.13fef4"]]},{"id":"610f04e1.13fef4","type":"cloudant in","z":"7b5c9bc1.67b77c","name":"get food by request","cloudant":"","database":"how-to-eat","service":"how-to-eat-cloudantNoSQLDB","search":"_all_","design":"","index":"foodname","x":410,"y":280,"wires":[["f47a99f4.01a37"]]},{"id":"f47a99f4.01a37","type":"function","z":"7b5c9bc1.67b77c","name":"get all information to a food","func":"//var requestedFood = msg.req.query;\n\n\nvar requestedFood = msg.req.params.name\n\nvar food = {}; \n\nmsg.payload.forEach(element => (element.foodname === requestedFood) ? food = element : '');\n\n// hide things that we don't want to display\ndelete food._id;\ndelete food._rev;  \n\n\nmsg.payload = food;\n\nreturn msg;\n","outputs":1,"noerr":0,"x":700,"y":280,"wires":[["ad14b611.4cdc18"]]},{"id":"3dcd0617.61477a","type":"function","z":"7b5c9bc1.67b77c","name":"get information per category","func":"var category = msg.req.params.category\n\nvar food = []; \n\nmsg.payload.forEach(element => (element.foodcategory === category) ? food.push(element) : '');\n\nfood.forEach(item => delete item._id && delete item._rev);\n\nmsg.payload = food;\n\nreturn msg;\n\n","outputs":1,"noerr":0,"x":700,"y":340,"wires":[["ad14b611.4cdc18"]]},{"id":"b28980ef.f0b48","type":"cloudant in","z":"7b5c9bc1.67b77c","name":"get food by request","cloudant":"","database":"how-to-eat","service":"how-to-eat-cloudantNoSQLDB","search":"_all_","design":"","index":"foodname","x":410,"y":340,"wires":[["3dcd0617.61477a"]]},{"id":"60073203.e1d114","type":"http in","z":"7b5c9bc1.67b77c","name":"","url":"/getcat/:category","method":"get","upload":false,"swaggerDoc":"","x":160,"y":340,"wires":[["b28980ef.f0b48"]]},{"id":"53daa460.015524","type":"cloudant in","z":"7b5c9bc1.67b77c","name":"get food by request","cloudant":"","database":"how-to-eat","service":"how-to-eat-cloudantNoSQLDB","search":"_all_","design":"","index":"foodname","x":410,"y":240,"wires":[["b60303c8.b712c"]]},{"id":"b60303c8.b712c","type":"function","z":"7b5c9bc1.67b77c","name":"get all information to a food","func":"//var requestedFood = msg.req.query;\n\nvar names = msg.req.params.names;\n\nvar nameArr = names.split(',');\n\nvar foods = [];\n\nmsg.payload.forEach(element => nameArr.forEach(e => (e === element.foodname) ? foods.push(element): ''));\n\n// hide things that we don't want to display\n//delete food._id;\n//delete food._rev;  \n\nfoods.forEach(el => delete el._id && delete el._rev)\n\n\nmsg.payload = foods;\n\nreturn msg;\n","outputs":1,"noerr":0,"x":700,"y":240,"wires":[["ad14b611.4cdc18"]]},{"id":"b2fdc7c0.6e4b38","type":"http in","z":"7b5c9bc1.67b77c","name":"","url":"/names/:names","method":"get","upload":false,"swaggerDoc":"","x":150,"y":240,"wires":[["53daa460.015524"]]}]
+[
+    {
+        "id": "7b5c9bc1.67b77c",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "a47f84e5.174928",
+        "type": "http in",
+        "z": "7b5c9bc1.67b77c",
+        "name": "Get Food via url param",
+        "url": "/get",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 180,
+        "wires": [
+            [
+                "67dcffdb.210e58"
+            ]
+        ]
+    },
+    {
+        "id": "67dcffdb.210e58",
+        "type": "cloudant in",
+        "z": "7b5c9bc1.67b77c",
+        "name": "get food by request",
+        "cloudant": "",
+        "database": "how-to-eat",
+        "service": "how-to-eat-cloudantNoSQLDB",
+        "search": "_all_",
+        "design": "",
+        "index": "foodname",
+        "x": 410,
+        "y": 180,
+        "wires": [
+            [
+                "954da1d1.265fa"
+            ]
+        ]
+    },
+    {
+        "id": "954da1d1.265fa",
+        "type": "function",
+        "z": "7b5c9bc1.67b77c",
+        "name": "get all information to a food",
+        "func": "var requestedFood = msg.req.query.name\nvar food = {}; \n\nmsg.payload.forEach(element => (element.foodname === requestedFood) ? food = element : '');\n\n// hide things that we don't want to display\ndelete food._id;\ndelete food._rev;  \n\nmsg.payload = food;\n\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 700,
+        "y": 180,
+        "wires": [
+            [
+                "ad14b611.4cdc18"
+            ]
+        ]
+    },
+    {
+        "id": "ad14b611.4cdc18",
+        "type": "http response",
+        "z": "7b5c9bc1.67b77c",
+        "name": "Request responds",
+        "statusCode": "200",
+        "headers": {
+            "content-type": "application/json",
+            "Access-Control-Allow-Origin": "*"
+        },
+        "x": 1150,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "8c99cdbf.d51b18",
+        "type": "http in",
+        "z": "7b5c9bc1.67b77c",
+        "name": "Get All Data",
+        "url": "/all",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 400,
+        "wires": [
+            [
+                "3b2ad288.65459e"
+            ]
+        ]
+    },
+    {
+        "id": "3b2ad288.65459e",
+        "type": "cloudant in",
+        "z": "7b5c9bc1.67b77c",
+        "name": "get all foods",
+        "cloudant": "",
+        "database": "how-to-eat",
+        "service": "how-to-eat-cloudantNoSQLDB",
+        "search": "_all_",
+        "design": "",
+        "index": "foodname",
+        "x": 410,
+        "y": 400,
+        "wires": [
+            [
+                "58911cac.a84a94"
+            ]
+        ]
+    },
+    {
+        "id": "58911cac.a84a94",
+        "type": "function",
+        "z": "7b5c9bc1.67b77c",
+        "name": "Display All Data",
+        "func": "msg.payload.forEach(element => delete element._id && delete element._rev);\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 700,
+        "y": 400,
+        "wires": [
+            [
+                "ad14b611.4cdc18"
+            ]
+        ]
+    },
+    {
+        "id": "e637f113.55219",
+        "type": "http in",
+        "z": "7b5c9bc1.67b77c",
+        "name": "Get Food via url",
+        "url": "/get/:name",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 140,
+        "y": 280,
+        "wires": [
+            [
+                "610f04e1.13fef4"
+            ]
+        ]
+    },
+    {
+        "id": "610f04e1.13fef4",
+        "type": "cloudant in",
+        "z": "7b5c9bc1.67b77c",
+        "name": "get food by request",
+        "cloudant": "",
+        "database": "how-to-eat",
+        "service": "how-to-eat-cloudantNoSQLDB",
+        "search": "_all_",
+        "design": "",
+        "index": "foodname",
+        "x": 410,
+        "y": 280,
+        "wires": [
+            [
+                "f47a99f4.01a37"
+            ]
+        ]
+    },
+    {
+        "id": "f47a99f4.01a37",
+        "type": "function",
+        "z": "7b5c9bc1.67b77c",
+        "name": "get all information to a food",
+        "func": "var requestedFood = msg.req.params.name\nvar food = {}; \n\nmsg.payload.forEach(element => (element.foodname === requestedFood) ? food = element : '');\n\n// hide things that we don't want to display\ndelete food._id;\ndelete food._rev;  \n\nmsg.payload = food;\n\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 700,
+        "y": 280,
+        "wires": [
+            [
+                "ad14b611.4cdc18"
+            ]
+        ]
+    },
+    {
+        "id": "3dcd0617.61477a",
+        "type": "function",
+        "z": "7b5c9bc1.67b77c",
+        "name": "get information per category",
+        "func": "var category = msg.req.params.category\n\nvar food = []; \n\nmsg.payload.forEach(element => (element.foodcategory === category) ? food.push(element) : '');\nfood.forEach(item => delete item._id && delete item._rev);\n\nmsg.payload = food;\n\nreturn msg;\n\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 700,
+        "y": 340,
+        "wires": [
+            [
+                "ad14b611.4cdc18"
+            ]
+        ]
+    },
+    {
+        "id": "b28980ef.f0b48",
+        "type": "cloudant in",
+        "z": "7b5c9bc1.67b77c",
+        "name": "get food by request",
+        "cloudant": "",
+        "database": "how-to-eat",
+        "service": "how-to-eat-cloudantNoSQLDB",
+        "search": "_all_",
+        "design": "",
+        "index": "foodname",
+        "x": 410,
+        "y": 340,
+        "wires": [
+            [
+                "3dcd0617.61477a"
+            ]
+        ]
+    },
+    {
+        "id": "60073203.e1d114",
+        "type": "http in",
+        "z": "7b5c9bc1.67b77c",
+        "name": "Get Category",
+        "url": "/getcat/:category",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 130,
+        "y": 340,
+        "wires": [
+            [
+                "b28980ef.f0b48"
+            ]
+        ]
+    },
+    {
+        "id": "53daa460.015524",
+        "type": "cloudant in",
+        "z": "7b5c9bc1.67b77c",
+        "name": "get food by request",
+        "cloudant": "",
+        "database": "how-to-eat",
+        "service": "how-to-eat-cloudantNoSQLDB",
+        "search": "_all_",
+        "design": "",
+        "index": "foodname",
+        "x": 410,
+        "y": 240,
+        "wires": [
+            [
+                "b60303c8.b712c"
+            ]
+        ]
+    },
+    {
+        "id": "b60303c8.b712c",
+        "type": "function",
+        "z": "7b5c9bc1.67b77c",
+        "name": "get all information to a food",
+        "func": "var names = msg.req.params.names;\nvar nameArr = names.split(',');\nvar foods = [];\n\nmsg.payload.forEach(element => nameArr.forEach(e => (e === element.foodname) ? foods.push(element): ''));\nfoods.forEach(el => delete el._id && delete el._rev)\n\nmsg.payload = foods;\n\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 700,
+        "y": 240,
+        "wires": [
+            [
+                "ad14b611.4cdc18"
+            ]
+        ]
+    },
+    {
+        "id": "b2fdc7c0.6e4b38",
+        "type": "http in",
+        "z": "7b5c9bc1.67b77c",
+        "name": "Get Multiple Foods",
+        "url": "/names/:names",
+        "method": "get",
+        "upload": false,
+        "swaggerDoc": "",
+        "x": 150,
+        "y": 240,
+        "wires": [
+            [
+                "53daa460.015524"
+            ]
+        ]
+    }
+]
 ```

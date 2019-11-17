@@ -1,10 +1,1 @@
-You don't have access to more resources.<br>
-You're stuck with what you have. <br>
-What do you do? <br>
-<br>
-**How to eat** <br>
-<br>
-Need to manage you're resources? <br>
-Have a plan what to do with what you have? <br>
-<br>
-With **How to eat** you can enter how many people have to be feed, add the resources available to you and let it calculate how long the food will last on the lowest recommended calorie thresholds. It will help you to prepare enough to keep you filled but won't over do it.  
+How can food after a disaster be correctly used so you don't use up certain types to fast or to slow? How can you know how to eat enough when panic and stress would interfere with rational thinking? This is where HOW TO EAT comes in and helps ration your food resources and helps you plan out how much you can consume in order to survive as long and healthy as possible. Future versions will provide different receipts for meals you can do with the resources entered before with the focus on what is really nutritious and can be cooked with the utensils available for example no access to boiling water or a pan to cook something on. With it's usage not only focused on total disasters, humans will be more likely to install the lite-weight application also just for different cooking ideas and rationing their food.
